@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 
-type ApprovalStatus = "pending" | "approved" | "rejected";
+type ApprovalStatus = "pending" | "active" | "rejected";
 
 interface PendingUser {
   _id: string;
@@ -16,7 +16,7 @@ interface PendingUser {
   createdAt: string;
 }
 
-type Decision = Extract<ApprovalStatus, "approved" | "rejected">;
+type Decision = Extract<ApprovalStatus, "active" | "rejected">;
 
 interface Banner {
   tone: "success" | "error";
@@ -156,7 +156,7 @@ export default function PendingUsers() {
       setBanner({
         tone: "success",
         message:
-          status === "approved"
+          status === "active"
             ? `${displayName(user)} can now sign in.`
             : `${displayName(user)}'s request was rejected.`,
       });
@@ -334,11 +334,11 @@ export default function PendingUsers() {
 
                         <button
                           type="button"
-                          onClick={() => void decide(user, "approved")}
+                          onClick={() => void decide(user, "active")}
                           disabled={busy}
                           className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                         >
-                          {pendingDecision === "approved" ? <Spinner /> : <CheckIcon />}
+                          {pendingDecision === "active" ? <Spinner /> : <CheckIcon />}
                           Approve
                         </button>
                       </div>
